@@ -105,6 +105,18 @@ section{padding:var(--s6) 0}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
 .btn:hover::after{transform:translateX(120%)}
 @media (prefers-reduced-motion:reduce){.hero-logo,.hero h1,.hero p,.hero-cta,.hero-meta,.hero-watch,.hero::before,.marquee-track{animation:none}}
+
+/* Splash screen */
+#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(60% 50% at 50% 45%,rgba(63,70,51,.65),transparent 70%),#111312;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:splashOut .8s 2.1s cubic-bezier(.76,0,.24,1) forwards}
+#splash.done{transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.76,0,.24,1),opacity .5s ease}
+@keyframes splashOut{to{transform:translateY(-100%);opacity:0;visibility:hidden}}
+#splash img{width:min(360px,78vw);animation:arkoLogo 1s cubic-bezier(.16,1,.3,1) both}
+#splash .splash-line{width:min(320px,70vw);height:2px;background:rgba(242,239,230,.18);overflow:hidden}
+#splash .splash-line i{display:block;height:100%;width:100%;background:var(--tan);transform-origin:left;animation:splashLoad 1.7s cubic-bezier(.65,0,.35,1) both}
+@keyframes splashLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#splash p{font-family:var(--font-display);letter-spacing:.42em;text-transform:uppercase;font-size:12px;color:var(--tan);animation:arkoRise .8s .35s cubic-bezier(.16,1,.3,1) both;text-align:center;padding-left:.42em}
+#splash .splash-tick{font-family:var(--font-display);letter-spacing:.3em;font-size:11px;color:var(--muted);text-transform:uppercase;animation:arkoRise .8s .55s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
 /* Nav */
 header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(17,19,18,.92);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -259,6 +271,7 @@ footer img{height:20px;mix-blend-mode:screen}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="assets/arko-logo.png?v=transparan" alt=""><div class="splash-line"><i></i></div><p>Discipline in Every Second</p><span class="splash-tick" id="splashTick">00 : 00 : 01</span></div>
 
 <header>
   <div class="wrap nav">
@@ -477,6 +490,13 @@ Terima kasih. — Discipline in Every Second.
 <div class="toast" id="toast" role="status" aria-live="polite">Pesan disalin</div>
 
 <script>
+
+// Splash screen
+const splash=document.getElementById('splash'),splashTick=document.getElementById('splashTick');
+let splashSec=1;
+const splashTimer=setInterval(()=>{splashSec++;splashTick.textContent='00 : 00 : '+String(splashSec).padStart(2,'0');},1000);
+setTimeout(()=>{clearInterval(splashTimer);splash.classList.add('done');setTimeout(()=>splash.remove(),900);},2100);
+splash.addEventListener('click',()=>{clearInterval(splashTimer);splash.classList.add('done');setTimeout(()=>splash.remove(),900);});
 // Menu mobile
 const burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
 burger.addEventListener('click',()=>{
